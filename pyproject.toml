@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mine-guard"
+version = "0.1.0"
+description = "MINE: a training-free defense against indirect prompt injection via mutual information and embedding variance, with Superlinked SIE integration and an evaluation harness"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+# The paper's encoder, run locally on CPU or GPU.
+local = ["sentence-transformers>=2.7"]
+# Embeddings from a Superlinked Inferencing Engine (Serverless or self-hosted).
+sie = ["sie-sdk>=0.11", "httpx>=0.27"]
+# Reserved for a guard server; not implemented yet.
+mcp = ["mcp>=1.2"]
+# RAGDefender baseline (agglomerative clustering + TF-IDF).
+baselines = ["scikit-learn>=1.3"]
+# Evaluation against an OpenAI-compatible endpoint (vLLM, etc.).
+eval = ["httpx>=0.27"]
+dev = ["pytest>=7", "pytest-timeout"]
+
+[tool.setuptools.packages.find]
+include = ["mine_guard*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
